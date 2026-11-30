@@ -12,6 +12,7 @@ import {
   TrendingUp,
   UserPlus,
   Wallet,
+  Wrench,
   X,
   Zap,
 } from "lucide-react"
@@ -49,6 +50,7 @@ import RevenueTab from "./tabs/RevenueTab"
 import CustomersTab from "./tabs/CustomersTab"
 import FeaturesTab from "./tabs/FeaturesTab"
 import OutreachTab from "./tabs/OutreachTab"
+import ToolsTab from "./tabs/ToolsTab"
 
 const RANGES: RangeKey[] = ["1M", "3M", "6M", "12M", "ALL", "CUSTOM"]
 const RANGE_LABEL: Record<RangeKey, string> = {
@@ -125,6 +127,13 @@ const TABS = [
     label: "Outreach lists",
     icon: Mail,
     hint: "People to email, with a CSV export",
+  },
+  {
+    id: "tools",
+    group: "Act",
+    label: "Tools",
+    icon: Wrench,
+    hint: "Helpers such as the UTM link generator",
   },
 ] as const
 
@@ -687,27 +696,29 @@ export default function Dashboard({
 
         <main className="min-w-0 flex-1 pb-20">
           <div className="mx-auto max-w-[1280px] space-y-10 px-5 pt-6 lg:px-8 lg:pt-3">
-            {/* Top-level time range: drives every chart on every tab */}
-            <Hero
-              start={start}
-              end={end}
-              analyticsUntil={view.analyticsClamped ? view.analyticsUntil : null}
-              pulses={tab === "overview" ? pulsesOf(view, prevView, compareLabel) : null}
-              compareLabel={compareLabel}
-              sourceLabel={view.sourceLabel}
-              sources={sources}
-              controls={
-                <>
-                  <RangeSelector value={range} onChange={setRange} />
-                  {range === "CUSTOM" && (
-                    <DatePicker
-                      start={customStart}
-                      end={customEnd}
-                      onApply={(s, e) => {
-                        setCustomStart(s)
-                        setCustomEnd(e)
-                      }}
-                    />
+            {/* Top-level time range: drives every chart on every tab but
+                Tools, which has no figures. */}
+            {tab !== "tools" && (
+              <Hero
+                start={start}
+                end={end}
+                analyticsUntil={view.analyticsClamped ? view.analyticsUntil : null}
+                pulses={tab === "overview" ? pulsesOf(view, prevView, compareLabel) : null}
+                compareLabel={compareLabel}
+                sourceLabel={view.sourceLabel}
+                sources={sources}
+                controls={
+                  <>
+                    <RangeSelector value={range} onChange={setRange} />
+                    {range === "CUSTOM" && (
+                      <DatePicker
+                        start={customStart}
+                        end={customEnd}
+                        onApply={(s, e) => {
+                          setCustomStart(s)
+                          setCustomEnd(e)
+                        }}
+                      />
                   )}
                   <SourceFilter value={source} options={options} onChange={setSource} />
                   <InternalSwitch
@@ -718,6 +729,7 @@ export default function Dashboard({
                 </>
               }
             />
+            )}
 
             <div
               role="tabpanel"
@@ -748,6 +760,9 @@ export default function Dashboard({
                   animationKey={animationKey}
                   filtered={view.sourceLabel != null}
                 />
+              )}
+              {tab === "tools" && (
+                <ToolsTab knownCampaigns={options.campaigns.map((o) => o.label)} />
               )}
             </div>
           </div>
