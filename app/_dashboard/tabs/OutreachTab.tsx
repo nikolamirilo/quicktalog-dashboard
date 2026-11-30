@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Copy, Download } from "lucide-react"
+import { ClipboardList, Copy, Download } from "lucide-react"
 
 import { Card } from "@/components/charts"
 import { cx } from "@/lib/utils/cx"
@@ -27,17 +27,24 @@ function SegmentCard({
 
   // The addresses are fetched only when asked for, from the same route as
   // the CSV, so they never sit in the page.
-  const copyEmails = async () => {
+  const copy = async (format: "emails" | "contacts") => {
     setStatus("Copying…")
     try {
-      const res = await fetch(`/api/outreach/${s.id}?format=emails`, {
+      const res = await fetch(`/api/outreach/${s.id}?format=${format}`, {
         cache: "no-store",
       })
       if (!res.ok) throw new Error(res.status === 401 ? "sign in again" : `error ${res.status}`)
       const text = await res.text()
       await navigator.clipboard.writeText(text)
-      const n = text ? text.split(", ").length : 0
-      setStatus(`Copied ${number(n)} ${n === 1 ? "address" : "addresses"}, comma-separated for BCC.`)
+      if (format === "emails") {
+        const n = text ? text.split(", ").length : 0
+        setStatus(`Copied ${number(n)} ${n === 1 ? "address" : "addresses"}, comma-separated for BCC.`)
+      } else {
+        const n = text.split("\n").length - 1 // less the header line
+        setStatus(
+          `Copied ${number(n)} ${n === 1 ? "contact" : "contacts"} with email, first and last name, ready to paste into a contact import.`,
+        )
+      }
     } catch (e) {
       setStatus(`Couldn't copy: ${e instanceof Error ? e.message : "unknown error"}.`)
     }
@@ -90,7 +97,7 @@ function SegmentCard({
             <button
               type="button"
               disabled={empty}
-              onClick={copyEmails}
+              onClick={() => copy("emails")}
               className={cx(
                 buttonCls,
                 "border-[1.5px] border-line-strong bg-card/70 text-ink hover:border-line-hover",
@@ -98,6 +105,19 @@ function SegmentCard({
             >
               <Copy className="size-4" aria-hidden="true" />
               Copy emails
+            </button>
+            <button
+              type="button"
+              disabled={empty}
+              onClick={() => copy("contacts")}
+              title="CONTACT ID, EMAIL, FIRSTNAME, LASTNAME, SMS, LANDLINE_NUMBER, WHATSAPP"
+              className={cx(
+                buttonCls,
+                "border-[1.5px] border-line-strong bg-card/70 text-ink hover:border-line-hover",
+              )}
+            >
+              <ClipboardList className="size-4" aria-hidden="true" />
+              Copy contacts
             </button>
           </>
         )}
@@ -128,7 +148,7 @@ export default function OutreachTab({
     <div className="space-y-6">
       <SectionHeading
         title="Outreach lists"
-        subtitle="People to email, rebuilt on every load. Export CSV downloads a list; Copy emails puts its addresses on the clipboard."
+        subtitle="People to email, rebuilt on every load. Export CSV downloads a list; Copy emails puts its addresses on the clipboard; Copy contacts copies it as contact-import CSV (CONTACT ID, EMAIL, FIRSTNAME, LASTNAME, SMS, LANDLINE_NUMBER, WHATSAPP)."
       />
       <Note>
         Signup consent covers the terms, privacy and refund policies only, with

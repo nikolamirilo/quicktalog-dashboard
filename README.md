@@ -27,7 +27,9 @@ PADDLE_API_KEY=...
 
 The page and every API route check the session cookie on the server before
 reading any data. Outreach lists are exported from `/api/outreach/<list>` as
-CSV (or `?format=emails` for a comma-separated list) by a signed-in admin.
+CSV (or `?format=emails` for a comma-separated list, or `?format=contacts` for
+contact-import CSV: `CONTACT ID,EMAIL,FIRSTNAME,LASTNAME,SMS,LANDLINE_NUMBER,WHATSAPP`,
+with email and name filled in) by a signed-in admin.
 
 Then run the development server:
 
