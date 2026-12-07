@@ -272,7 +272,7 @@ const DonutChart = React.forwardRef<HTMLDivElement, DonutChartProps>(
             />
             {showTooltip && (
               <Tooltip
-                wrapperStyle={{ outline: "none" }}
+                wrapperStyle={{ outline: "none", zIndex: 10 }}
                 isAnimationActive={false}
                 content={({ active, payload }) => {
                   const cleanPayload = payload

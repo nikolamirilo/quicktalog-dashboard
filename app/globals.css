@@ -194,6 +194,14 @@
   }
 }
 
+/* Each glass card is its own stacking context (isolation), so a chart tooltip
+   that spills past its card's edge would be painted under the next card. Lift
+   the card in use over its neighbours. */
+.qt-card:hover,
+.qt-card:focus-within {
+  z-index: 1;
+}
+
 /* Without backdrop-filter the tint alone has to carry the surface. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root {
