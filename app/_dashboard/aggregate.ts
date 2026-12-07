@@ -165,7 +165,8 @@ const shapeCatalogue = (
     ]),
     hasSeo: anyFilled(c.metadata, ["title", "description"]),
     hasPartners: Array.isArray(c.partners) && c.partners.length > 0,
-    tagCount: Array.isArray(c.tags) ? c.tags.length : 0,
+    // Staff set `tags` in the database; `showcase` lists a live catalogue on /showcases.
+    showcased: Array.isArray(c.tags) && c.tags.includes("showcase"),
     theme: themeOf(c.appearance),
     background: backgroundOf(c.appearance),
     glassLevel: glassLevelOf(c.appearance),

@@ -802,7 +802,6 @@ export function computeView(
       { name: "Contact", value: pctOfBuilt((c) => c.hasContact) },
       { name: "Logo", value: pctOfBuilt((c) => c.hasLogo) },
       { name: "Legal info", value: pctOfBuilt((c) => c.hasLegal) },
-      { name: "Tags", value: pctOfBuilt((c) => c.tagCount > 0) },
       { name: "Partners", value: pctOfBuilt((c) => c.hasPartners) },
       { name: "SEO", value: pctOfBuilt((c) => c.hasSeo) },
     ].sort((a, b) => b.value - a.value),
@@ -814,6 +813,8 @@ export function computeView(
     }),
     starterFull,
     publishedEmpty: data.catalogues.filter((c) => isLiveStatus(c) && !isBuilt(c)).length,
+    showcased: data.catalogues.filter((c) => c.showcased && isLiveStatus(c)).length,
+    showcasedHidden: data.catalogues.filter((c) => c.showcased && !isLiveStatus(c)).length,
   }
 
   // ── Traffic: views in range, up to the last day with data ────────────────

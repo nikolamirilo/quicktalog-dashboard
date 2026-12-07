@@ -185,6 +185,13 @@ export default function ContentTab({ view, animationKey }: TabProps) {
                 their visitors see a blank page.
               </p>
             )}
+            <p className="mt-3 text-[13px] text-ink-3">
+              {c.showcased === 0
+                ? "No live catalogue is tagged showcase, so /showcases shows no examples."
+                : `${number(c.showcased)} live ${c.showcased === 1 ? "catalogue is" : "catalogues are"} on /showcases.`}
+              {c.showcasedHidden > 0 &&
+                ` ${number(c.showcasedHidden)} more ${c.showcasedHidden === 1 ? "is" : "are"} tagged showcase but not live, so not shown.`}
+            </p>
           </ChartCard>
         </div>
         <div className="lg:col-span-2">

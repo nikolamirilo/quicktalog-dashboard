@@ -19,6 +19,7 @@ export const PAGES: { group: string; rows: Choice[] }[] = [
       { value: "/auth?mode=signup", label: "Sign up" },
       { value: "/pricing", label: "Pricing" },
       { value: "/demo", label: "Demo" },
+      { value: "/showcases", label: "Showcases" },
       { value: "/contact", label: "Contact" },
       { value: "/help", label: "Help" },
     ],

@@ -74,7 +74,7 @@ export type CatalogueRow = {
   hasLegal: boolean
   hasSeo: boolean
   hasPartners: boolean
-  tagCount: number
+  showcased: boolean // tagged `showcase` by staff (set in the database, not by owners)
   // Stored theme name ("theme-monochrome", ...), or "custom" for a custom theme.
   theme: string | null
   // Kind of custom page background ("image", "gradient", "color"), or null
@@ -381,6 +381,8 @@ export type DashboardView = {
     monthly: Series // Built, Empty
     starterFull: number // Starter catalogues at the section or item cap
     publishedEmpty: number
+    showcased: number // live catalogues tagged `showcase`: what /showcases lists
+    showcasedHidden: number // tagged `showcase` but not live, so left off /showcases
   }
   traffic: {
     pageviews: number
